@@ -28,7 +28,7 @@ woodland_stage.music_id = Sound.new("musicVerdantWoodland", path.combine(SOUND_P
 woodland_stage.token_name = gm.translate("stage.verdantWoodland.name")
 woodland_stage.token_subname = gm.translate("stage.verdantWoodland.subname")
 woodland_stage.teleporter_index = 0
-woodland_stage.interactable_spawn_points = 920
+woodland_stage.interactable_spawn_points = 1450
 woodland_stage:set_tier(4)
 
 Stage.add_room(woodland_stage, path.combine(PATH.."/Stages/VerdantWoodland", "verdantWoodland1.rorlvl"))
