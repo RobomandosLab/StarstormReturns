@@ -218,7 +218,7 @@ Callback.add(Callback.ON_KILL_PROC, function(target, actor)
 	-- Wrap.unwrap(heal).value = actor.maxhp * (val * 0.01)
 	
 	--rework 2
-	--Elite kills increase shield by 2 (+2) for the rest of the stage
+	--Elite kills increase shield by 3 (+5) for the rest of the stage
 	local orbb = orb:create(target.x, target.y)
 	orbb.target = actor
 	orbb.volt_val = 2 + (3 * actor:item_count(gauge))

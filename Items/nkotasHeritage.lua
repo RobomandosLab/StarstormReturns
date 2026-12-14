@@ -88,50 +88,31 @@ nkota.effect_display = EffectDisplay.func(function(actor_unwrapped)
 	end
 end, EffectDisplay.DrawPriority.BODY_PRE)
 
---Dedicated Chest spawning function
-local function makeChest(inst)
-	local data = Instance.get_data(inst)
+local fl = Object.find("EfFlash", "ror")
+
+--chest syncing
+local pack = Packet.new("chestCreateNK")
+
+local serializer = function(buffer, chest)
+    buffer:write_instance(chest)
+end
+
+local deserializer = function(buffer)
+	local chest = buffer:read_instance()
 	
-	local stacks = inst:item_count(nkota)
-	
-	local levelCalc = stacks * (math.sqrt(GM._mod_game_getDirector().player_level * 13) - 4)
-	
-	local chest
-	--chest odds math
-	local roll = math.random(0, 100)
-	if roll <= ((0.2 * levelCalc) - 1) then
-		chest = Object.find("Chest5"):create(inst.x, inst.y)
-		chest:screen_shake(10)
-		sound:play(chest.x, chest.y, 1, 0.7 + math.random() * 0.2)
-	elseif roll <= (4 * levelCalc) then
-		chest = Object.find("Chest2"):create(inst.x, inst.y)
-		chest:screen_shake(6)
-		sound:play(chest.x, chest.y, 1, 0.8 + math.random() * 0.2)
-	else
-		chest = Object.find("Chest1"):create(inst.x, inst.y)
-		chest:screen_shake(2)
-		sound:play(chest.x, chest.y, 1, 0.9 + math.random() * 0.2)
-	end
-	
-	--settin' chest
-	chest.cost = 0
-	chest:interactable_cache_strings()
 	chest.depth = 1
-	--cue cleanup
-	Instance.get_data(chest).nkDestroy = 180
-	--text :)
 	chest.text = "<r><spr NkotasParticle 3><spr NkotasParticle 12><spr NkotasParticle 1><spr NkotasParticle 9><spr NkotasParticle 13> <spr NkotasParticle 8><spr NkotasParticle 5><spr NkotasParticle 18><spr NkotasParticle 9><spr NkotasParticle 20><spr NkotasParticle 1><spr NkotasParticle 7><spr NkotasParticle 5>..</c>"
-	if not ssr_is_colliding_stage(chest) then
-		ssr_move_contact_solid(chest, 90, math.huge)
-	end
-	
-	local flash = GM.instance_create(chest.x, chest.y, gm.constants.oEfFlash)
+
+	Instance.get_data(chest).nkDestroy = 180
+
+	local flash = fl:create(chest.x, chest.y)
 	flash.parent = chest
 	flash.rate = 0.05
 	flash.image_alpha = 1
 	flash.image_blend = Color.RED
 	
-	--chest particle burst
+	local fadeout = ssr_create_fadeout(chest.x, chest.y + 15, 1, sprite_txt, 0.16, 0.05)
+	
 	local height = gm.round(gm.sprite_get_height(chest.sprite_index) / 4)
 	local width = gm.round(gm.sprite_get_width(chest.sprite_index) / 4)
 	
@@ -143,8 +124,74 @@ local function makeChest(inst)
 			parNk:create(chest.x + math.random(-width - 5, width + 5), chest.y + math.random(-height - 20, height - 10), 1, Particle.System.ABOVE)
 		end)
 	end
+
+end
+
+pack:set_serializers(serializer, deserializer)
+
+--Dedicated Chest spawning function
+local function makeChest(inst)
 	
-	ssr_create_fadeout(chest.x, chest.y + 15, 1, sprite_txt, 0.16, 0.05) --using fadeout as a quick way to draw the display
+	if Net.client then return end
+
+	local data = Instance.get_data(inst)
+	
+	local stacks = inst:item_count(nkota)
+
+	local levelCalc = stacks * (math.sqrt(GM._mod_game_getDirector().player_level * 13) - 4)
+	
+	local i = inst:ground_nearest(inst.x, inst.y, gm.constants.pBlockInteractableSpawn)
+	
+	local chest
+	--chest odds math
+	local roll = math.random(0, 100)
+	if roll <= ((0.2 * levelCalc) - 1) then
+		chest = Object.find("Chest5"):create(inst.x, inst.y)
+		chest:screen_shake(10)
+		sound:play_synced(chest.x, chest.y, 1, 0.7 + math.random() * 0.2)
+	elseif roll <= (4 * levelCalc) then
+		chest = Object.find("Chest2"):create(inst.x, inst.y)
+		chest:screen_shake(6)
+		sound:play_synced(chest.x, chest.y, 1, 0.8 + math.random() * 0.2)
+	else
+		chest = Object.find("Chest1"):create(inst.x, inst.y)
+		chest:screen_shake(2)
+		sound:play_synced(chest.x, chest.y, 1, 0.9 + math.random() * 0.2)
+	end
+	
+	--settin' chest
+	chest.cost = 0
+	--text :)
+	chest.text = "<r><spr NkotasParticle 3><spr NkotasParticle 12><spr NkotasParticle 1><spr NkotasParticle 9><spr NkotasParticle 13> <spr NkotasParticle 8><spr NkotasParticle 5><spr NkotasParticle 18><spr NkotasParticle 9><spr NkotasParticle 20><spr NkotasParticle 1><spr NkotasParticle 7><spr NkotasParticle 5>..</c>"
+	
+	if Net.host then
+		chest:interactable_sync()
+		chest:net_send_instance_message(22)
+		pack:send_to_all(chest)
+		Instance.get_data(chest).nkDestroy = 180
+	end
+	
+	chest:interactable_cache_strings()
+
+	local flash = fl:create(chest.x, chest.y)
+	flash.parent = chest
+	flash.rate = 0.05
+	flash.image_alpha = 1
+	flash.image_blend = Color.RED
+	
+	local fadeout = ssr_create_fadeout(chest.x, chest.y + 15, 1, sprite_txt, 0.16, 0.05) --using fadeout as a quick way to draw the display
+	
+	local height = gm.round(gm.sprite_get_height(chest.sprite_index) / 4)
+	local width = gm.round(gm.sprite_get_width(chest.sprite_index) / 4)
+	
+	for i = 15, math.random(16, 40) do
+		Alarm.add(math.random(0, 20), function()
+			if not Util.bool(Global.__run_exists) then return end
+			
+			parNk:set_subimage(math.random(0, sprite_par.subimages - 1))
+			parNk:create(chest.x + math.random(-width - 5, width + 5), chest.y + math.random(-height - 20, height - 10), 1, Particle.System.ABOVE)
+		end)
+	end
 
 end
 
@@ -200,13 +247,22 @@ Hook.add_post("gml_Object_pInteractableChest_Step_2", function(self, other, resu
 		data.nkDestroy = data.nkDestroy - 1
 	end
 	
-	if data.nkDestroy <= 0 then
-		if self.image_alpha > 0 then
-			self.image_alpha = self.image_alpha - 0.1
+	if data.nkDestroy == 0 then
+		if not Instance.exists(data.nkFlash) then
+			data.nkFlash = fl:create(self.x, self.y)
+			data.nkFlash.parent = self
+			data.nkFlash.rate = -0.033
+			data.nkFlash.image_alpha = 0.01
+			data.nkFlash.image_blend = Color.RED
 		end
-		
-		if self.image_alpha <= 0 then
-		
+	end
+	
+	if data.nkDestroy <= 0 and Instance.exists(data.nkFlash) then
+		data.nkDestroy = -6
+		if data.nkFlash.image_alpha >= 1 then
+			self.image_alpha = 0
+			data.nkFlash.rate = 0.15
+			
 			--chest particle burst (copied from before lol)
 			local height = gm.round(gm.sprite_get_height(self.sprite_index) / 4)
 			local width = gm.round(gm.sprite_get_width(self.sprite_index) / 4)
@@ -219,9 +275,10 @@ Hook.add_post("gml_Object_pInteractableChest_Step_2", function(self, other, resu
 					parNk:create(self.x + math.random(-width - 5, width + 5), self.y + math.random(-height - 20, height - 10), 1, Particle.System.ABOVE)
 				end)
 			end
-			
-			self:destroy()
 		end
+		
+	elseif data.nkDestroy <= 0 then
+		self:destroy()
 	end
 
 end)
@@ -326,15 +383,3 @@ Callback.add(Callback.ON_STAGE_START, function()
 	end
 	
 end)
-
-
---lang below
-	-- nkotasHeritage = {
-		-- name = "Nkota's Heritage",
-		-- pickup = "Earn a free chest on level up or activating the teleporter.",
-		-- description = "On <b>level up</c> or <b>activating the Teleporter</c>, earn a <y>free</c> Common, <g>Uncommon</c>, or <r>Rare</c> Chest <c_stack>(+100% higher quality odds per stack)</c> based on your <b>current level</c>.",
-		-- destination = "Naaga 23,\nH4D3S,\nEarth",
-		-- date = "05/05/2056",
-		-- story = "After Nkota's siblings attempted to get the heritage for themselves, someone stole the article in what seemed to be an act of vengeance.\nIt only fell into my hands after a young man sold it for an adequate amount of money. I am sending it to you as you might be able to help me analyze it.\n\nI am willing to sell it to a museum and give you a cut if it IS the authentic one.",
-		-- priority = "<r>Fragile</c>"
-	-- }
