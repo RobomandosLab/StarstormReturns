@@ -1,6 +1,6 @@
 --Nkota's Heritage
 local sprite_item = Sprite.new("NkotasHeritage", path.combine(PATH, "Sprites/Items/nikotasHeritage.png"), 1, 17, 18)
-local sprite_par = Sprite.new("NkotasParticle", path.combine(PATH, "Sprites/Items/Effects/nkotaHpardis.png"), 26, 5, 5)
+local sprite_par = Sprite.new("NkotasParticle", path.combine(PATH, "Sprites/Items/Effects/nkotaHpardis.png"), 26, 5, 6)
 local sprite_txt = Sprite.new("NkotasText", path.combine(PATH, "Sprites/Items/Effects/nkotaHdis.png"), 11, 30, 0)
 local sprite_level = Sprite.new("NkotaLevelUp", path.combine(PATH, "Sprites/Items/Effects/levelup.png"), 31, 73, 10)
 
@@ -158,7 +158,7 @@ Hook.add_post(gm.constants["player_level_up@gml_Object_oDirectorControl_Create_0
 		local etp = Instance.find(gm.constants.oTeleporterEpic)
 		
 		--check if player levels up while leaving stage
-		if tp then
+		if Instance.exists(tp) then
 			if tp.active >= 4 then --tp.active is 4 when leaving the stage, 5 when you teleport
 		
 				if not data.pendingNkotas then
@@ -171,7 +171,7 @@ Hook.add_post(gm.constants["player_level_up@gml_Object_oDirectorControl_Create_0
 				makeChest(actor)
 			end
 			
-		elseif etp then
+		elseif Instance.exists(etp) then
 			if etp.active >= 4 then --tp.active is 4 when leaving the stage, 5 when you teleport
 		
 				if not data.pendingNkotas then
@@ -184,6 +184,8 @@ Hook.add_post(gm.constants["player_level_up@gml_Object_oDirectorControl_Create_0
 				makeChest(actor)
 			end
 			
+		else
+			makeChest(actor)
 		end
 		
 	end

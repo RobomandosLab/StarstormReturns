@@ -444,7 +444,7 @@ return {
 		},
 		visor = {
 			name = "3D Visor",
-			pickup = "Aberrate an enemy on touch. Aberrated enemies refract your attacks as piercing beams.",
+			pickup = "Aberrate an enemy on touch. Attacks pierce through aberrated enemies.",
 			description = "Permanently <r>aberrate</c> an enemy on contact.\nWhen attacked, <r>aberrated</c> enemies fire <r>two</c> <b>piercing</c> beams in your facing direction for <y>40%</c> <c_stack>(+40% per stack)</c> <y>TOTAL damage</c> each. Recharges every <b>25 seconds</c>.",
 			destination = "33,\nGolden Shore,\nEarth",
 			date = "06/07/2056",
@@ -471,7 +471,7 @@ return {
 		},
 		powerBank = {
 			name = "Universal Powerbank",
-			pickup = "Periodically refreshes one of your non-Primary skills on use.",
+			pickup = "Periodically refresh one of your non-Primary skills on use.",
 			description = "Every <b>12 seconds</c> <c_stack>(-10% per stack)</c>, instantly <b>refresh the cooldown</c> of your next used <b>non-Primary skill</c>.",
 			destination = "placeholder",
 			date = "placeholder",
@@ -489,7 +489,7 @@ return {
 		},
 		droidHead = {
 			name = "Droid Head",
-			pickup = "Spawn a temporary elite drone when slaying elite enemies. Gain a personalized drone to assist.",
+			pickup = "Slain elites spawn temporary elite drones. Comes with a personalized drone!",
 			description = "Killing an elite enemy spawns a <y>security drone</c> of the <b>same elite type</c> that lasts <b>11</c> <c_stack>(+4 seconds per stack)</c> <b>seconds</c>. Grants a <b>personalized attack drone</c> on pickup.",
 			destination = "RoboFix,\nSOL 1,\nMars",
 			date = "20/12/2056",
@@ -513,6 +513,15 @@ return {
 			date = "twenty two",
 			story = "<r>PICKLE NO GOOD</c>",
 			priority = "<r>Volatile</c>"
+		},
+		voltaicGauge = {
+			name = "Voltaic Gauge",
+			pickup = "Slain elites increase shield. Resets next stage.",
+			description = "Killing an elite enemy <b>increases shield</c> by <b>5</c> <c_stack>(+3 per stack)</c>. Shield increase resets each stage.",
+			destination = "Tebas 3,\nTriple G,\nEarth",
+			date = "08/04/2056",
+			story = "Hola primo.\nThe 30th is gaming night, you should probably practice more so we don't leave you behind during the boss fight.\nIf anything this could help you out. I'll send an overclocker the next week so your system doesn't hold you back lol.",
+			priority = "<g>Priority</c>"
 		}
 	},
 
