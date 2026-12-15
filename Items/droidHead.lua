@@ -1,4 +1,5 @@
 --Droid Head
+--elite drones need custom orb items
 local sprite_item = Sprite.new("DroidHead", path.combine(PATH, "Sprites/Items/droidHead.png"), 1, 16, 16)
 local sound = Sound.new("DroidHeadSnd", path.combine(PATH, "Sounds/Items/droidHead.ogg"))
 
@@ -44,7 +45,7 @@ Callback.add(Callback.ON_KILL_PROC, function(victim, actor)
 	
 end)
 
---personalized drone bc i like fun and whimsy :)
+--personalized drone
 local function makedrone(inst)
 
 	local helperdrone = Object.wrap(gm.constants.oDrone1B)
@@ -108,15 +109,3 @@ Callback.add(Callback.ON_STAGE_START, function()
 	end
 
 end)
-
---lang
-
-	-- droidHead = {
-		-- name = "Droid Head",
-		-- pickup = "Gain a personalized drone. Spawn a temporary elite drone when slaying elite enemies.",
-		-- description = "Grants a <y>personalized attack drone</c> on pickup. Killing an elite enemy spawns a <y>Security Drone</c> of the <b>same elite type</c> that lasts <b>11</c> <c_stack>(+4 seconds per stack)</c> <b>seconds</c>.",
-		-- destination = "RoboFix,\nSOL 1,\nMars",
-		-- date = "20/12/2056",
-		-- story = "This is the droid head for the model ER-14 that you requested. Fully functional, just requires wiring. These are quite hard to obtain these days, given the whole RaCom controversy.\nDon't forget to disable the security protocols before handling, I don't think you want a hundred backup drones around your shop!\nIf you need any tools or pieces let me know.",
-		-- priority = "<r>Fragile</c>"
-	-- }

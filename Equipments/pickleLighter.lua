@@ -28,7 +28,7 @@ Callback.add(Callback.ON_PLAYER_STEP, function(actor)
 end)
 
 --vfx similar to lantern
-pickle.effect_display = EffectDisplay.func(function(actor_unwrapped) --particle drawing on player
+pickle.effect_display = EffectDisplay.func(function(actor_unwrapped)
 	local actor = Instance.wrap(actor_unwrapped)
 	local data = Instance.get_data(actor)
 	if not (data.pickleTimer and data.pickleTimer > 0) then return end
@@ -47,18 +47,6 @@ Callback.add(Callback.ON_ATTACK_HIT, function(hit_info)
 	if not hit_info.attack_info.__ssr_dam_pickle then return end
 	
 	local victim = hit_info.target
-	victim:buff_apply(19, 90) --19 is the id of vanilla fear debuff
+	victim:buff_apply(Buff.find("fear", "ror"), 90)
 
 end)
-
---lang
-
-	-- pickle = {
-		-- name = "Pickle Lighter",
-		-- pickup = "Pickle?!",
-		-- description = "Gain a small light radius for 20 seconds. <r>Fears</c> and damages nearby enemies for 30% damage.",
-		-- destination = "gas station",
-		-- date = "twenty two",
-		-- story = "<r>PICKLE NO GOOD</c>",
-		-- priority = "<r>Volatile</c>"
-	-- }

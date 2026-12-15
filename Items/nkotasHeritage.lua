@@ -129,7 +129,7 @@ end
 
 pack:set_serializers(serializer, deserializer)
 
---Dedicated Chest spawning function
+--spawn the chest
 local function makeChest(inst)
 	
 	if Net.client then return end
@@ -283,7 +283,7 @@ Hook.add_post("gml_Object_pInteractableChest_Step_2", function(self, other, resu
 
 end)
 
---nkota payouts on tp event start
+--chest on tp event start
 Callback.add(Callback.ON_INTERACTABLE_ACTIVATE, function(interactable, actor)
 	if actor:item_count(nkota) <= 0 then return end
 	

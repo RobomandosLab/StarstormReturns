@@ -1,4 +1,5 @@
 --Voltaic Gauge (rework pass 1)
+--need feedback before i move forward with networking and polish
 local sprite = Sprite.new("VoltaicGauge", path.combine(PATH, "Sprites/Items/voltaicGauge.png"), 1, 17, 15)
 
 local gauge = Item.new("voltaicGauge")
@@ -217,8 +218,8 @@ Callback.add(Callback.ON_KILL_PROC, function(target, actor)
 	-- local val = 6 * actor:item_count(gauge)
 	-- Wrap.unwrap(heal).value = actor.maxhp * (val * 0.01)
 	
-	--rework 2
-	--Elite kills increase shield by 3 (+5) for the rest of the stage
+	--rework 2 (current)
+	--Elite kills increase shield by 5 (+3) for the rest of the stage
 	local orbb = orb:create(target.x, target.y)
 	orbb.target = actor
 	orbb.volt_val = 2 + (3 * actor:item_count(gauge))

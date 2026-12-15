@@ -325,24 +325,3 @@ Callback.add(Callback.ON_STAGE_START, function()
 	
 	end
 end)
-
---lang
-	-- metaTrinket = {
-			-- name = "Metachronic Trinket",
-			-- pickup = "Teleporters charge faster. Breaks when damaged below half heatlh.",
-			-- description = "Reduces <b>Teleporter charge time</c> by <y>10</c> <c_stack>(-10 per stack)</c> <y>seconds.</c> <r>This item breaks when falling under 50% health.</c>",
-			-- destination = "P2592323,\nSagooj,\nEarth",
-			-- date = "11/11/2056",
-			-- story = "'Time is the most valuable resource in the universe', my mother used to say. But the more time I spend with this, the more I realize how wrong she was, and how naive I've been.\nMaybe nothing is what we think it is. Our quest for knowledge could be in vain, but there's one thing I can tell you: \nTime echoes your name.",
-			-- priority = "<g>Priority</c>"
-		-- },
-	
-	-- metaBroken = {
-			-- name = "Fractured Trinket",
-			-- pickup = "Slightly increased temporary item duration. Regenerates next stage.",
-			-- description = "Extends the duration of <b>Temporary Items</c> by <y>4</c> <c_stack>(+4 per stack)</c> <y>seconds.</c> Becomes as <y>Metachronic Trinket</c> at the start of the next stage.",
-			-- destination = "P2592323,\nSagooj,\nEarth",
-			-- date = "11/11/2056",
-			-- story = "'Time is the most valuable resource in the universe', my mother used to say. But the more time I spend with this, the more I realize how wrong she was, and how naive I've been.\nMaybe nothing is what we think it is. Our quest for knowledge could be in vain, but there's one thing I can tell you: \nTime echoes your name.",
-			-- priority = "<g>Priority</c>"
-		-- }

@@ -442,6 +442,7 @@ return {
 			date = "-",
 			story = "-"
 		},
+		--new items
 		visor = {
 			name = "3D Visor",
 			pickup = "Aberrate an enemy on touch. Attacks pierce through aberrated enemies.",
@@ -496,15 +497,15 @@ return {
 			story = "This is the droid head for the model ER-14 that you requested. Fully functional, just requires wiring. These are quite hard to obtain these days, given the whole RaCom controversy.\nDon't forget to disable the security protocols before handling, I don't think you want a hundred backup drones around your shop!\nIf you need any tools or pieces let me know.",
 			priority = "<r>Fragile</c>"
 		},
-		toySoldiers = {
-			name = "Toy Soldiers",
-			pickup = "Calls down a group of Toy Soldiers during the teleporter event.",
-			description = "Calls down a group of Toy Soldiers during the teleporter event. Super wip",
-			destination = "g",
-			date = "four",
-			story = "tuouy storie",
-			priority = "<r>Fra jee lay</c>"
-		},
+		-- toySoldiers = {
+			-- name = "Toy Soldiers",
+			-- pickup = "Calls down a group of Toy Soldiers during the teleporter event.",
+			-- description = "Calls down a group of Toy Soldiers during the teleporter event. Super wip",
+			-- destination = "g",
+			-- date = "four",
+			-- story = "tuouy storie",
+			-- priority = "<r>Fra jee lay</c>"
+		-- },
 		pickle = {
 			name = "Pickle Lighter",
 			pickup = "Pickle?!",
@@ -522,7 +523,16 @@ return {
 			date = "08/04/2056",
 			story = "Hola primo.\nThe 30th is gaming night, you should probably practice more so we don't leave you behind during the boss fight.\nIf anything this could help you out. I'll send an overclocker the next week so your system doesn't hold you back lol.",
 			priority = "<g>Priority</c>"
-		}
+		},
+		erraticGadget = {
+			name = "Erratic Gadget",
+			pickup = "Critical Strikes spawn lightning. Lightning strikes twice.",
+			description = "Gain <y>10% critical strike chance</c>. <y>Critical Strikes</c> fire <b>Chain Lightning</c> for <y>33%</c> damage. <b>ALL Chain Lightning</c> repeats <y>1</c> <c_stack>(+1 per stack)</c> <y>additional time</c>.",
+			destination = "S159,\nNoev Londa,\nVenus",
+			date = "01/15/2056",
+			story = "Pulse weapons are my favorite in the battlefield, and now they might be yours too! Please take this, as I can assure you it will grant you a huge advantage over your enemies if you use it wisely. Always go for the head, leave those [REDACTED] with no chances of survival. Show them what we're made of.\n-Uncle Hoogehn",
+			priority = "<y>Volatile</c>"
+		},
 	},
 
 	artifact = {

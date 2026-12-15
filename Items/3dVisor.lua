@@ -1,4 +1,5 @@
 --3D Visor (rework)
+--need feedback before i move forward with networking and polish
 local sprite_item = Sprite.new("3dVisorSpr", path.combine(PATH, "Sprites/Items/3dVisor.png"), 1, 17, 18)
 local visor = Item.new("visor") --not named "3dVisor" bc lang files aughghghghghgh
 visor:set_sprite(sprite_item)
@@ -172,15 +173,3 @@ buff.effect_display = EffectDisplay.func(function(actor_unwrapped)
 end, EffectDisplay.DrawPriority.BODY_POST)
 
 visor.effect_display = buff.effect_display
-
---lang
-
-		-- visor = {
-			-- name = "3D Visor",
-			-- pickup = "Aberrate an enemy on touch. Aberrated enemies refract your attacks as piercing beams.",
-			-- description = "Permanently <r>aberrate</c> an enemy on contact.\nWhen attacked, <r>aberrated</c> enemies fire <r>two</c> <b>piercing</c> beams in your facing direction for <y>40%</c> <c_stack>(+40% per stack)</c> <y>TOTAL damage</c> each. Recharges every <b>25 seconds</c>.",
-			-- destination = "33,\nGolden Shore,\nEarth",
-			-- date = "06/07/2056",
-			-- story = "Thank you for trusting us, this delivery wouldn't be possible without you or our partners ETECH and AACOM.\nPackage contents:\n-3D Visor (2000s model)\n-One month premium subscription to our online store.\n-Retro care kit (x2)\n\n\nEnjoy!\nAnd remember, if you aren't satisfied, returns are always an option!",
-			-- priority = "<r>Vintage</c>"
-		-- }
