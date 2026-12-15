@@ -35,7 +35,7 @@ Callback.add(Callback.ON_HIT_PROC, function(actor, victim, hit_info)
 end)
 
 Hook.add_pre("gml_Object_oChainLightning_Step_2", function(self, other)
-	if self.image_alpha > 0.1 then return end
+	if self.image_alpha > 0.5 then return end
 
 	local player = self.parent 
 	if (player == nil or player == -4) and self.team == 1 then
@@ -43,25 +43,18 @@ Hook.add_pre("gml_Object_oChainLightning_Step_2", function(self, other)
 		player = self.parent
 	end
 	if player:item_count(bal) <= 0 then return end
+	
 	if self.__ssr_copy_limit then 
 		if self.__ssr_copy_limit >= player:item_count(bal) then return end
 	end
-
-	--insert cool sound here
-	local copy = zap:create(self.x, self.y)
-	copy.parent = self.parent
-	copy.team = self.team
-	copy.range = self.range
-	copy.blend = self.blend
-	copy.critical = 0
-	copy.range = self.range
-	copy.damage = self.damage
 	
 	if not self.__ssr_copy_limit then
-		copy.__ssr_copy_limit = 1
+		self.__ssr_copy_limit = 1
 	else
-		copy.__ssr_copy_limit = self.__ssr_copy_limit + 1
+		self.__ssr_copy_limit = self.__ssr_copy_limit + 1
 	end
-
+	--cool sound goes here
+	self.image_alpha = 2
+	self:alarm_set(0, 1) --makes it proc again
 	
 end)
