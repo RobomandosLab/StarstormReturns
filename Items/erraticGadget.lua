@@ -34,30 +34,34 @@ Callback.add(Callback.ON_HIT_PROC, function(actor, victim, hit_info)
 
 end)
 
-Hook.add_pre("gml_Object_oChainLightning_Alarm_0", function(self, other)
-	if other.team ~= 1 then return end
-	local player = other.parent
+Hook.add_pre("gml_Object_oChainLightning_Step_2", function(self, other)
+	if self.image_alpha > 0.1 then return end
+
+	local player = self.parent 
+	if (player == nil or player == -4) and self.team == 1 then
+		self.parent = gm.player_util_nearest_player(self.x, self.y, true)
+		player = self.parent
+	end
 	if player:item_count(bal) <= 0 then return end
-	
 	if self.__ssr_copy_limit then 
 		if self.__ssr_copy_limit >= player:item_count(bal) then return end
 	end
+
+	--insert cool sound here
+	local copy = zap:create(self.x, self.y)
+	copy.parent = self.parent
+	copy.team = self.team
+	copy.range = self.range
+	copy.blend = self.blend
+	copy.critical = 0
+	copy.range = self.range
+	copy.damage = self.damage
 	
-	Alarm.add(10, function()
-		if not Util.bool(Global.__run_exists) then return end
-		--insert cool sound here
-		local copy = other:instance_copy(true)
-		copy.parent = other.parent
-		copy.blend = other.blend
-		copy.critical = 0
-		copy.range = other.range
-		copy.damage = other.damage
-		
-		if not other.__ssr_copy_limit then
-			copy.__ssr_copy_limit = 1
-		else
-			copy.__ssr_copy_limit = copy.__ssr_copy_limit + 1
-		end
-	end)
+	if not self.__ssr_copy_limit then
+		copy.__ssr_copy_limit = 1
+	else
+		copy.__ssr_copy_limit = self.__ssr_copy_limit + 1
+	end
+
 	
 end)
